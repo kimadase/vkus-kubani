@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мацеста чай — Вкус Кубани</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+    
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="../index.html" class="brand">
+            <span class="brand-tag">Гастрономический атлас</span>
+            <span class="brand-name">Вкус Кубани</span>
+        </a>
+        <nav class="main-nav">
+            <a href="../index.html#about">О регионе</a>
+            <a href="../index.html#map-section">Карта спотов</a>
+            <a href="../index.html#spots-list">Все локации</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    
+    <article class="spot-page">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Навигация">
+                <a href="../index.html#map-section" class="back-link">← Вернуться к карте спотов</a>
+            </nav>
+
+            <header class="spot-header">
+                <span class="spot-badge badge-tea">Чай и горы</span>
+                <h1>Мацеста чай</h1>
+                <p class="spot-meta">📍 Мацестинская долина, г. Сочи · Координаты: 43.5853, 39.8114</p>
+            </header>
+
+            <div class="spot-layout">
+                <div class="spot-main">
+                    
+                        <div class="spot-gallery">
+                            <div class="spot-cover">
+                                <img
+                                        id="main-spot-photo"
+                                        src="../static/images/macesta-1.jpg"
+                                        alt="Мацеста чай"
+                                        onerror="this.closest('.spot-gallery').style.display='none'"
+                                >
+                            </div>
+
+                            
+                                <div class="spot-thumbs" role="group" aria-label="Фотографии локации">
+                                    
+                                        <button
+                                                type="button"
+                                                class="thumb-btn active"
+                                                data-full-src="../static/images/macesta-1.jpg"
+                                                aria-label="Фото 1"
+                                        >
+                                            <img
+                                                    src="../static/images/macesta-1.jpg"
+                                                    alt="Мацеста чай — фото 1"
+                                                    onerror="this.parentElement.style.display='none'"
+                                            >
+                                        </button>
+                                    
+                                        <button
+                                                type="button"
+                                                class="thumb-btn "
+                                                data-full-src="../static/images/macesta-2.jpg"
+                                                aria-label="Фото 2"
+                                        >
+                                            <img
+                                                    src="../static/images/macesta-2.jpg"
+                                                    alt="Мацеста чай — фото 2"
+                                                    onerror="this.parentElement.style.display='none'"
+                                            >
+                                        </button>
+                                    
+                                </div>
+                            
+                        </div>
+                    
+
+                    <div class="spot-story">
+                        
+                            <p>Старейшее и крупнейшее чаеводческое предприятие полного цикла в России, основанное в 1947 году в горной долине Сочи. Мацестинская чайная плантация раскинулась на 170 гектарах на высоте 400 метров над уровнем моря. Здесь культивируют сорт «Мацестинский урожайный», едва ли не самый северный чай в мире. Чай здесь морозостойкий: растения выживают при температуре до минус 16 градусов по Цельсию.</p>
+                        
+                            <p>Из-за прохладных ночей и мягких зим лист растёт медленнее, чем в тропиках, накапливая больше танинов и эфирных масел. На одной территории сосредоточены и горные плантации на склонах Кавказского хребта, и цеха переработки (завяливание, скручивание, ферментация, сушка). Гости могут пройти с экскурсией вдоль изумрудных рядов чайных кустов, собрать собственный травяно-ягодный купаж на мастер-классе или отдохнуть на видовой чайной террасе.</p>
+                        
+                    </div>
+
+                    
+                </div>
+
+
+                <aside class="spot-sidebar">
+                    <div class="must-try-card">
+                        <h2>Что попробовать</h2>
+                        <ul class="must-try-list">
+                            
+                                <li>Свежезаваренный чёрный и зелёный чай с плантаций — классические сорта ручного и машинного сбора, которые подают на дегустации с видом на горы после экскурсии.</li>
+                            
+                                <li>Авторский чайный купаж с горными травами, ягодами и фруктами — уникальный сбор, который посетители создают своими руками на мастер-классе по купажированию.</li>
+                            
+                                <li>Выпечка, пирожные и варенье из инжира или фейхоа — локальные десерты, которыми дополняют чаепитие на видовой террасе рядом с фирменным магазином.</li>
+                            
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <nav class="spot-pager" aria-label="Другие локации маршрута">
+                <a href="chateau-pinot" class="pager-card">
+                    <span class="pager-dir">← Предыдущая точка</span>
+                    <span class="pager-title">Шато Пино</span>
+                </a>
+                <a href="adler-trout" class="pager-card pager-next">
+                    <span class="pager-dir">Следующая точка →</span>
+                    <span class="pager-title">Форелеводческий завод «Адлер»</span>
+                </a>
+            </nav>
+        </div>
+    </article>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>Учебный проект: Гастрономический путеводитель по Краснодарскому краю</p>
+        <p class="footer-note">Данные о регионе и спотах подготовлены командой проекта</p>
+    </div>
+</footer>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const mainPhoto = document.getElementById("main-spot-photo");
+            const thumbButtons = document.querySelectorAll(".thumb-btn");
+
+            thumbButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (mainPhoto) {
+                        mainPhoto.src = btn.dataset.fullSrc;
+                    }
+                    thumbButtons.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
