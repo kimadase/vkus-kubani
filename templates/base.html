@@ -5,23 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Вкус Кубани — гастрономический путеводитель по Краснодарскому краю{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+    {% set root_prefix = '' if request.endpoint == 'index' else '../../' %}
+    <link rel="stylesheet" href="{{ root_prefix }}static/css/style.css">
     {% block head %}{% endblock %}
 </head>
 <body>
 
 <header class="site-header">
     <div class="container header-inner">
-        <a href="{{ url_for('index') }}" class="brand">
+        <a href="{{ root_prefix }}index.html" class="brand">
             <span class="brand-tag">Гастрономический атлас</span>
             <span class="brand-name">Вкус Кубани</span>
         </a>
         <nav class="main-nav">
-            <a href="{{ url_for('index') }}#about">О регионе</a>
-            <a href="{{ url_for('index') }}#map-section">Карта спотов</a>
-            <a href="{{ url_for('index') }}#spots-list">Все локации</a>
+            <a href="{{ root_prefix }}index.html#about">О регионе</a>
+            <a href="{{ root_prefix }}index.html#map-section">Карта спотов</a>
+            <a href="{{ root_prefix }}index.html#spots-list">Все локации</a>
         </nav>
     </div>
 </header>
