@@ -8,4 +8,4 @@ freezer = Freezer(app)
 
 if __name__ == '__main__':
     freezer.freeze()
-    print("Готово! Папка build успешно создана.")
+    print("Готово!")

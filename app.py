@@ -24,7 +24,7 @@ def build_spot_context(spot):
         **spot,
         "images": images,
         "image": images[0],
-        "url": url_for("spot_detail", spot_id=spot["id"]),
+        "url": f"spot/{spot['id']}/",
     }
 
 

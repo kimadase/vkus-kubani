@@ -128,7 +128,7 @@
                     <a
                         class="spot-card"
                         data-category="{{ spot.category }}"
-                        href="{{ url_for('spot_detail', spot_id=spot.id) }}"
+                        href="spot/{{ spot.id }}/"
                     >
                         <div>
                             <span class="spot-badge badge-{{ spot.category }}">{{ spot.category_label }}</span>

@@ -6,7 +6,7 @@
     <article class="spot-page">
         <div class="container">
             <nav class="breadcrumbs" aria-label="Навигация">
-                <a href="{{ url_for('index') }}#map-section" class="back-link">← Вернуться к карте спотов</a>
+                <a href="../../#map-section" class="back-link">← Вернуться к карте спотов</a>
             </nav>
 
             <header class="spot-header">
@@ -22,7 +22,7 @@
                             <div class="spot-cover">
                                 <img
                                         id="main-spot-photo"
-                                        src="{{ url_for('static', filename=spot.images[0]) }}"
+                                        src="../../static/{{ spot.images[0] }}"
                                         alt="{{ spot.title }}"
                                         onerror="this.closest('.spot-gallery').style.display='none'"
                                 >
@@ -34,11 +34,11 @@
                                         <button
                                                 type="button"
                                                 class="thumb-btn {% if loop.first %}active{% endif %}"
-                                                data-full-src="{{ url_for('static', filename=img_path) }}"
+                                                data-full-src="../../static/{{ img_path }}"
                                                 aria-label="Фото {{ loop.index }}"
                                         >
                                             <img
-                                                    src="{{ url_for('static', filename=img_path) }}"
+                                                    src="../../static/{{ img_path }}"
                                                     alt="{{ spot.title }} — фото {{ loop.index }}"
                                                     onerror="this.parentElement.style.display='none'"
                                             >
@@ -77,11 +77,11 @@
             </div>
 
             <nav class="spot-pager" aria-label="Другие локации маршрута">
-                <a href="{{ url_for('spot_detail', spot_id=prev_spot.id) }}" class="pager-card">
+                <a href="../{{ prev_spot.id }}/" class="pager-card">
                     <span class="pager-dir">← Предыдущая точка</span>
                     <span class="pager-title">{{ prev_spot.title }}</span>
                 </a>
-                <a href="{{ url_for('spot_detail', spot_id=next_spot.id) }}" class="pager-card pager-next">
+                <a href="../{{ next_spot.id }}/" class="pager-card pager-next">
                     <span class="pager-dir">Следующая точка →</span>
                     <span class="pager-title">{{ next_spot.title }}</span>
                 </a>
