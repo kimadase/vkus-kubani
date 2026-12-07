@@ -39,7 +39,7 @@ def index():
     )
 
 
-@app.route("/spot/<spot_id>")
+@app.route("/spot/<spot_id>/")
 def spot_detail(spot_id):
     spot_index = next(
         (i for i, item in enumerate(SPOTS) if item["id"] == spot_id), None
