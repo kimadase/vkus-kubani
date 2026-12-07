@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Вкус Кубани — гастрономический путеводитель по Краснодарскому краю{% endblock %}
+
+{% block head %}
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=a2145dc4-b399-4050-91f8-e95966cf21f6&lang=ru_RU"
+            type="text/javascript"></script>
+{% endblock %}
+
+{% block content %}
+
+    <div class="page-bg-fixed" aria-hidden="true"></div>
+
+    <section class="hero hero--parallax" id="about">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Гастрономический путеводитель по щедрому югу России</h1>
+                <div class="hero-actions">
+                    <a href="#map-section" class="btn btn-primary">Открыть карту спотов</a>
+                    <a href="#spots-list" class="btn btn-secondary hero-btn-ghost">
+                        Список всех мест ({{ spots|length }})
+                    </a>
+                </div>
+            </div>
+
+            <aside class="hero-facts" aria-label="Ключевые факты о регионе">
+                <div class="fact-card">
+                    <span class="fact-number">~50%</span>
+                    <span class="fact-label">всех виноградников России сосредоточено на Кубани</span>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">2 моря</span>
+                    <span class="fact-label">Чёрное и Азовское — от устричных ферм до черноморской рыбы</span>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">120+ этносов</span>
+                    <span class="fact-label">казачьи, адыгские, греческие и армянские вкусы в одной кухне</span>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">7%</span>
+                    <span class="fact-label">всей сельхозпродукции страны обеспечивает АПК региона</span>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="region-guide-section" id="kuban-info">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>О Краснодарском крае и его кухне</h2>
+                </div>
+            </div>
+
+            <div class="accordion-list">
+                {% for section in kuban_sections %}
+                    <div class="accordion-item">
+                        <button
+                            class="accordion-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="panel-{{ section.id }}"
+                        >
+                            <span>{{ section.title }}</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-panel" id="panel-{{ section.id }}" hidden>
+                            {% for paragraph in section.paragraphs %}
+                                <p>{{ paragraph }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section" id="map-section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Интерактивная карта гастрономических спотов</h2>
+                    <p class="section-subtitle">
+                        Двигайте карту, приближайте побережье или предгорья и нажимайте на метку,
+                        чтобы открыть страницу локации с историей и списком блюд.
+                    </p>
+                </div>
+                <div class="map-filters" role="group" aria-label="Фильтр точек на карте">
+                    <button class="filter-btn active" data-category="all" type="button">Все споты</button>
+                    <button class="filter-btn" data-category="wine" type="button">Винодельни</button>
+                    <button class="filter-btn" data-category="sea" type="button">Море и рыба</button>
+                    <button class="filter-btn" data-category="tradition" type="button">Рынки и традиции</button>
+                    <button class="filter-btn" data-category="tea" type="button">Чай и горы</button>
+                    <button class="filter-btn" data-category="restaurants" type="button">Рестораны и фестивали</button>
+                </div>
+            </div>
+
+            <div class="map-wrapper">
+                <div
+                    id="kuban-map"
+                    class="yandex-map"
+                    role="region"
+                    aria-label="Карта Краснодарского края со спотами"
+                ></div>
+                <div id="map-fallback" class="map-fallback" hidden>
+                    <p>
+                        <strong>Карта временно недоступна</strong> (проверьте API-ключ или подключение к интернету).
+                        Выберите любую локацию из списка ниже:
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="spots-section" id="spots-list">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Маршрут по точкам</h2>
+                    <p class="section-subtitle">
+                        Нажмите на любую карточку, чтобы перейти к подробному гиду по месту.
+                    </p>
+                </div>
+            </div>
+
+            <div id="spots-grid" class="spots-grid">
+                {% for spot in spots %}
+                    <a
+                        class="spot-card"
+                        data-category="{{ spot.category }}"
+                        href="{{ url_for('spot_detail', spot_id=spot.id) }}"
+                    >
+                        <div>
+                            <span class="spot-badge badge-{{ spot.category }}">{{ spot.category_label }}</span>
+                            <h3>{{ spot.title }}</h3>
+                            <div class="spot-location">{{ spot.location }}</div>
+                            <p class="spot-excerpt">{{ spot.short_desc }}</p>
+                        </div>
+                        <span class="spot-link-text">Открыть страницу спота →</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% if sources %}
+        <section class="sources-section" id="sources">
+            <div class="container">
+                <div class="sources-box">
+                    <button
+                        class="sources-trigger"
+                        id="sources-toggle-btn"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="sources-panel"
+                    >
+                        <span>Источники и материалы</span>
+                        <span class="sources-icon" aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="sources-panel" id="sources-panel" hidden>
+                        <div class="sources-grid">
+                            <div class="sources-col">
+                                <h3>По локациям</h3>
+                                <ul class="sources-list">
+                                    {% for item in sources.spots %}
+                                        <li>
+                                            {% if item.url %}
+                                                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+                                                    {{ item.title }}
+                                                </a>
+                                            {% else %}
+                                                <span>{{ item.title }}</span>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                            <div class="sources-col">
+                                <h3>Дополнительные материалы</h3>
+                                <ul class="sources-list">
+                                    {% for item in sources.materials %}
+                                        <li>
+                                            {% if item.url %}
+                                                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+                                                    {{ item.title }}
+                                                </a>
+                                            {% else %}
+                                                <span>{{ item.title }}</span>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const SPOTS_DATA = {{ spots | tojson }};
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const toggleBtn = document.getElementById("sources-toggle-btn");
+            const panel = document.getElementById("sources-panel");
+
+            if (toggleBtn && panel) {
+                toggleBtn.addEventListener("click", () => {
+                    const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+                    toggleBtn.setAttribute("aria-expanded", String(!expanded));
+                    panel.hidden = expanded;
+                });
+            }
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}
